@@ -1,0 +1,9 @@
+{
+    "liveServer.settings.port": 5503,
+      "liveServer.settings.ignoreFiles": [
+    "**/storage/**",     // フォルダーごと無視
+    "**/uploads/**",
+    "**/logs/**",
+    "**/clips/**"
+  ]
+}

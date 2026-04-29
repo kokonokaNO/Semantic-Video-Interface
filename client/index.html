@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>動画アップロード&再生 VSCode風 拡張</title>
+	<!-- CSSファイルを読み込む -->
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="upload-progress" id="uploadProgress"></div>
+	<div class="upload-status" id="uploadStatus"></div>
+
+	<div class="container">
+		<!-- サイドバー -->
+		<div class="sidebar">
+			<div class="sidebar-header">YouTubeリンク一覧</div>
+			<div class="youtube-add-area">
+				<input type="text" id="youtubeAddInput" placeholder="YouTubeのURLを追加">
+				<button id="youtubeAddBtn">追加</button>
+			</div>
+			<ul id="fileList" class="file-list"></ul>
+		</div>
+
+		<!-- 中央パネル -->
+		<div class="center-panel">
+			<div class="video-container">
+			<video id="videoPlayer" controls style="display: none;"></video>
+			<div id="youtubePlayer" style="display: block;  width:80%; height:80%;"></div>
+			</div>
+            <div class="segment-details" id="segmentDetails" style="display: none;">
+				<h3 id="detailsTitle">セグメント詳細</h3>
+				<p id="detailsText"></p>
+				<div class="details-values">
+					<div class="value-item">
+						<span id="detailsScale1Name"></span>
+						<span id="detailsScale1value" class="value-value"></span>
+					</div>
+					<div class="value-item">
+						<span id="detailsScale2Name"></span>
+						<span id="detailsScale2value" class="value-value"></span>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 右パネル -->
+		<div class="right-panel">
+			<div class="plot-container">
+				<div class="plot-legend" id="plotLegend"></div>
+				<div class="plot-area" id="plotArea">
+					<div class="plot-area-inner" id="plotAreaInner">
+
+					</div>
+				</div>
+			</div>
+			<div class="evaluation-panel">
+				<div class="evaluation-input">
+			
+<div class="scale-block" id="scale1Block">
+  <!-- 尺度名 -->
+  <input type="text" id="scale1NameInput" placeholder="尺度1名（例：重要度）">
+
+  <!-- ▼ 追加：モード切替トグル  -->
+  <label class="scale-toggle">
+    <input type="radio" name="scale1Mode" value="discrete" checked> カテゴリ
+  </label>
+  <label class="scale-toggle">
+    <input type="radio" name="scale1Mode" value="continuous"> 数値
+  </label>
+
+  <!-- ▼ 離散モード用カテゴリ入力 -->
+  <div id="scale1Categories"></div>
+  <button type="button" id="addScale1CategoryBtn">カテゴリ追加</button>
+
+  <!-- ▼ 連続モード用：段階数 n（初期は非表示） -->
+  <div id="scale1StepsBlock" style="display:none">
+    <label>段階数 n</label>
+    <input type="number" id="scale1StepsInput" min="2" value="5">
+  </div>
+</div>
+
+
+<div class="scale-block" id="scale2Block">
+  <!-- 尺度名 -->
+  <input type="text" id="scale2NameInput" placeholder="尺度2名（例：重要度）">
+
+  <!-- ▼ 追加：モード切替トグル  -->
+  <label class="scale-toggle">
+    <input type="radio" name="scale2Mode" value="discrete" checked> カテゴリ
+  </label>
+  <label class="scale-toggle">
+    <input type="radio" name="scale2Mode" value="continuous"> 数値
+  </label>
+
+  <!-- ▼ 離散モード用カテゴリ入力 -->
+  <div id="scale2Categories"></div>
+  <button type="button" id="addScale2CategoryBtn">カテゴリ追加</button>
+
+  <!-- ▼ 連続モード用：段階数 n（初期は非表示） -->
+  <div id="scale2StepsBlock" style="display:none">
+    <label>段階数 n</label>
+    <input type="number" id="scale2StepsInput" min="2" value="5">
+  </div>
+</div>
+
+
+				</div>
+				<div>
+				<label>セグメント長 (秒):</label>
+					<input type="number" id="segmentLengthInput" placeholder="例: 30" />
+				</div>
+				<button id="evaluateBtn" class="evaluate-btn" disabled>分析開始</button>
+				</div>
+		</div>
+	</div>
+
+	<!-- JavaScriptファイルを読み込む (bodyの最後に置くのが一般的) -->
+	<script type="module" src="script.js"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+
+</body>
+</html>

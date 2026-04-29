@@ -1,0 +1,1 @@
+const fs=require("fs");const path=require("path");function writeLog(d){const logDir=path.join(__dirname,"../logs");if(!fs.existsSync(logDir))fs.mkdirSync(logDir,{recursive:true});const ts=new Date().toISOString().replace(/[:.]/g,"-");fs.writeFileSync(path.join(logDir,`log-${ts}.json`),JSON.stringify(d,null,2));}module.exports={writeLog};

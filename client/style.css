@@ -1,0 +1,568 @@
+/* style.css */
+
+body {
+	margin: 0;
+	height: 100vh;
+	font-family: 'Segoe UI', 'Meiryo', 'monospace', sans-serif;
+	background: #1e1e1e;
+	color: #d4d4d4;
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+.container {
+	flex: 1;
+	display: flex;
+	height: 80vh;
+	min-width: 0;
+}
+.sidebar {
+	width: 15%;
+	background: #252526;
+	border-right: 1px solid #333;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+.sidebar-header {
+	padding: 13px 20px 7px 20px;
+	border-bottom: 1px solid #252526;
+	background: #23272e;
+	font-size: 17px;
+	font-weight: bold;
+	color: #fff;
+}
+.upload-area {
+	padding: 18px 18px 10px 18px;
+	border-bottom: 1px solid #252526;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	align-items: stretch;
+	background: #23272e;
+	flex-shrink: 0;
+}
+input[type="file"]::file-selector-button {
+	background: #252526;
+	color: #d4d4d4;
+	border: none;
+	padding: 8px 16px;
+	border-radius: 4px;
+	cursor: pointer;
+}
+button {
+	background: #007acc;
+	color: #fff;
+	border: none;
+	padding: 7px 16px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 15px;
+}
+button:hover {
+	background: #005a9e;
+}
+.file-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	flex: 1;
+	overflow-y: auto;
+}
+.file-item {
+	padding: 11px 24px;
+	cursor: pointer;
+	border-left: 3px solid transparent;
+	transition: background 0.1s, border-color 0.1s;
+	color: #c0c0c0;
+	font-size: 15px;
+	user-select: none;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.file-item:hover, .file-item.selected {
+	background: #31353f;
+	color: #fff;
+	border-left: 3px solid #007acc;
+}
+.file-item input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	cursor: pointer;
+}
+.main {
+	flex: 1 1 0;
+	display: flex;
+	background: #1e1e1e;
+	color: #d4d4d4;
+	overflow: hidden;
+}
+.center-panel {
+	width: 50%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-top: 20px;
+	border-right: 1px solid #333;
+	
+}
+.right-panel {
+	width: 35%;
+	display: flex;
+	flex-direction: column;
+	padding: 20px;
+	overflow: hidden;
+}
+#selectedFileName {
+	font-size: 16px;
+	color: #d4d4d4;
+	margin-bottom: 20px;
+	text-align: center;
+}
+.video-container {
+	display: flex;
+	justify-content: center;
+	width: 100%;	
+	aspect-ratio: 16/9;
+}
+#videoPlayer {
+	width: 100%;
+	background: #181818;
+	border-radius: 4px;
+
+}
+.plot-container {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	margin-bottom: 20px;
+	align-items: flex-start;
+	max-width: 520px;
+	
+}
+.plot-area {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: center; /* ←中央揃えに修正 */
+	position: relative;
+	padding-left: 0;
+	background: #23272e; /* 右領域全体の背景色を明示 */
+}
+.plot-area-inner {
+	position: relative;
+	width: 23vw;
+	min-height: 40vh;
+	/* max-height: 320px; */ 
+	background: #252526;
+	border: 1px solid #333;
+	margin-top:4vw;
+	margin-right:5vw;
+	margin-left: 5vw; /* Y軸ラベル用スペース */
+	margin-bottom:4vw;
+	box-sizing: border-box; /* ←content-box→border-boxに修正 */
+}
+.evaluation-panel {
+	background: #252526;
+	border: 1px solid #333;
+	padding: 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	align-items: stretch;
+}
+.evaluation-input {
+	display: flex;
+	flex-direction: row;
+	gap: 24px;
+	justify-content: center;
+}
+.scale-block {
+	background: #23272e;
+	border-radius: 6px;
+	padding: 12px 10px 10px 10px;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	min-width: 180px;
+	max-width: 220px;
+	flex: 1 1 0;
+	box-sizing: border-box;
+}
+#scale1Categories, #scale2Categories {
+	/* max-height: 120px;
+	min-height: 120px; */
+	height: 10vh;
+	overflow-y: auto;
+	background: #222;
+	border: 1px solid #444;
+	border-radius: 4px;
+	margin: 6px 0 8px 0;
+	padding: 4px 2px;
+}
+.category-input-block {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 4px;
+}
+.category-input-block input {
+	flex: 1 1 0;
+	min-width: 0;
+	background: #333;
+	color: #fff;
+	border: 1px solid #555;
+	border-radius: 3px;
+	padding: 4px 6px;
+	font-size: 13px;
+}
+.category-input-block button {
+	background: #444;
+	color: #fff;
+	border: none;
+	border-radius: 3px;
+	padding: 2px 8px;
+	font-size: 12px;
+	cursor: pointer;
+}
+.category-input-block button:hover {
+	background: #007acc;
+}
+.evaluation-input {
+	display: flex;
+	flex-direction: row;
+	gap: 24px;
+	justify-content: center;
+}
+.evaluate-btn {
+	background: #007acc;
+	color: white;
+	border: none;
+	padding: 10px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 14px;
+	transition: background 0.2s;
+}
+.evaluate-btn:hover {
+	background: #005999;
+}
+.evaluate-btn:disabled {
+	background: #555;
+	cursor: not-allowed;
+}
+.plot-dot {
+	position: absolute;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #50bfff;
+	border: 2px solid #fff;
+	transform: translate(-50%, -50%);
+	cursor: pointer;
+	box-shadow: 0 0 8px #1e90ff99;
+	transition: transform 0.2s, box-shadow 0.2s;
+	z-index: 5;
+}
+.plot-dot:hover {
+	transform: translate(-50%, -50%) scale(1.2);
+	box-shadow: 0 0 15px #1e90ffcc;
+	z-index: 6;
+}
+.plot-dot.active {
+	transform: translate(-50%, -50%) scale(1.5);
+	box-shadow: 0 0 20px #ffc107;
+	z-index: 10;
+	border-color: #ffc107;
+}
+.plot-axis {
+	position: absolute;
+	color: #fff;
+	font-size:40px;
+	visibility:hidden;
+}
+.plot-axis.x{
+	display: inline-block;
+	position: absolute;
+	font-size:25px;
+	left: 50%;
+	top:110%;
+	transform: translateX(-50%);
+
+	/* border:2px solid; */
+	width:100%;
+
+	text-align:center;
+}
+.plot-axis.y{
+	/* left: -7vw;
+	top: 20vh;
+
+	transform: translateX(-0%) rotate(-90deg) ; */
+	
+	display: inline-block;    /* 内容に応じた幅になる */
+	position: absolute;
+	font-size:25px;
+	/* border:2px solid; */
+	width:100%;
+	transform: rotate(-90deg);
+	left: -67%;
+	top:45%;
+
+
+	text-align:center;
+}
+.plot-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 8px;
+	margin-top: 0;
+	padding: 10px 10px 6px 10px;
+	background: #23272e;
+	border-radius: 5px;
+	z-index: 10;
+	position: relative;
+}
+.legend-item {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 12px;
+	color: #d4d4d4;
+}
+.legend-color {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	border: 2px solid #fff;
+}
+.upload-progress {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: #007acc;
+	animation: progress 2s ease-in-out infinite;
+	z-index: 1000;
+}
+.upload-status {
+	display: none;
+	position: fixed;
+	top: 20px;
+	right: 20px;
+	background: rgba(0, 0, 0, 0.8);
+	color: #fff;
+	padding: 10px 20px;
+	border-radius: 4px;
+	z-index: 1000;
+	animation: fadeIn 0.3s ease-out;
+}
+@keyframes progress {
+	0% { width: 0%; }
+	50% { width: 70%; }
+	100% { width: 100%; }
+}
+@keyframes fadeIn {
+	from { opacity: 0; transform: translateY(-10px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 1200px) {
+	.main {
+		flex-direction: column;
+	}
+	.sidebar {
+		width: 100%;
+		border-right: none;
+		border-bottom: 1px solid #333;
+	}
+	.center-panel {
+		width: 100%;
+		border-right: none;
+		border-bottom: 1px solid #333;
+	}
+	.right-panel {
+		width: 100%;
+	}
+}
+/* プロットのスタイル (重複を削除し、統合) */
+#plot {
+	position: relative;
+	width: 100%;
+	height: 30px;
+	background-color: #f0f0f0;
+	border-radius: 15px;
+	margin: 10px 0;
+}
+
+.tooltip {
+	position: absolute;
+	bottom: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	background-color: rgba(0, 0, 0, 0.8);
+	color: white;
+	padding: 8px;
+	border-radius: 4px;
+	font-size: 12px;
+	white-space: nowrap;
+	display: none;
+	z-index: 1000;
+	min-width: 200px;
+}
+.plot-dot:hover .tooltip {
+	display: block;
+}
+.tooltip-title {
+	font-weight: bold;
+	margin-bottom: 4px;
+}
+.tooltip-time {
+	color: #ccc;
+	font-size: 11px;
+	margin-bottom: 4px;
+}
+.tooltip-text {
+	max-width: 300px;
+	white-space: normal;
+	word-wrap: break-word;
+}
+
+/* style.css の末尾に追加 */
+
+.segment-details {
+	width: 100%;
+	max-width: 90%;
+	margin-top: 20px;
+	padding: 15px 20px;
+	background: #252526;
+	border: 1px solid #333;
+	border-radius: 5px;
+	color: #d4d4d4;
+}
+
+.segment-details h3 {
+	margin-top: 0;
+	margin-bottom: 10px;
+	font-size: 16px;
+	color: #fff;
+	border-bottom: 1px solid #3c3c3c;
+	padding-bottom: 8px;
+}
+
+.segment-details p {
+	margin: 0 0 15px 0;
+	line-height: 1.6;
+}
+
+.details-values {
+	display: flex;
+	gap: 20px;
+}
+
+.value-item {
+	display: flex;
+	flex-direction: column;
+	background: #3c3c3c;
+	padding: 8px 12px;
+	border-radius: 4px;
+	flex: 1;
+}
+
+.value-item .value-value {
+	font-size: 20px;
+	font-weight: bold;
+	color: #50bfff;
+	margin-top: 5px;
+}
+
+.plot-dot.active {
+	transform: translate(-50%, -50%) scale(1.5);
+	box-shadow: 0 0 20px #ffc107;
+	z-index: 10;
+	border-color: #ffc107;
+}
+
+/* セグメントリストのスタイル */
+.segment-list {
+	max-height: 400px;
+	overflow-y: auto;
+	margin-top: 10px;
+}
+
+.segment-item {
+	padding: 10px;
+	margin: 5px 0;
+	background: #2d2d2d;
+	border: 1px solid #404040;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+.segment-item:hover {
+	background: #404040;
+}
+
+.segment-time {
+	font-weight: bold;
+	color: #4ecdc4;
+	font-size: 0.9em;
+	margin-bottom: 5px;
+}
+
+.segment-text {
+	color: #ffffff;
+	margin-bottom: 5px;
+	line-height: 1.4;
+}
+
+.segment-topic {
+	color: #888;
+	font-size: 0.8em;
+	font-style: italic;
+}
+.plot-grid-cell {
+	background: transparent;
+	border: 1px solid #444;
+	box-sizing: border-box;
+	pointer-events: none;
+	z-index: 0;
+}
+.plot-x-label {
+	position: absolute;
+	color: #fff;
+	font-size: 20px;
+	background: rgba(30,30,30,0.92);
+	padding: 2px 10px;
+	border-radius: 4px;
+	white-space: nowrap;
+	z-index: 3;
+
+	top:380px;
+	height:10%;
+	pointer-events: none;
+}
+.plot-y-label {
+	position: absolute;
+	color: #fff;
+	font-size: 20px;
+	background: rgba(30,30,30,0.92);
+	padding: 2px 1px;
+	
+	border-radius: 4px;
+	white-space: nowrap;
+
+	transform:translate(-150%, -50%);
+		/* // label.style.top = `${((j + 0.5) / nRows) * 100}%`; */
+		/* // label.style.left = '-8px'; */
+		/* // label.style.transform = 'translate(-100%, -50%)'; */
+		/* // label.style.zIndex = '3'; */ 
+
+	/* z-index: 3; */
+}

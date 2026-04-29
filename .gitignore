@@ -1,0 +1,9 @@
+*.mp4
+.env
+node_modules/
+server/logs/
+server/storage/
+storage/
+uploads/
+*.zip
+script.js
